@@ -1,0 +1,27 @@
+databases:
+  - name: tagalong-db
+    plan: free
+    region: oregon
+    postgresMajorVersion: "16"
+services:
+  - type: web
+    name: tagalong
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: bash build.sh
+    startCommand: cd app && npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "20"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: tagalong-db
+          property: connectionString
+      - key: DEPLOY_KEY
+        sync: false
