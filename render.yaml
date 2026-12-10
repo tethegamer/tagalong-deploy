@@ -25,3 +25,5 @@ services:
           property: connectionString
       - key: DEPLOY_KEY
         sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
