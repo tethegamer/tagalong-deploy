@@ -27,3 +27,7 @@ services:
         sync: false
       - key: ADMIN_TOKEN
         generateValue: true
+      - key: APP_REF
+        value: "eda3da0960a1e045058d88fcf3b70e4a61c93a23"
+      - key: TEST_ACCOUNT_SECRET
+        generateValue: true
